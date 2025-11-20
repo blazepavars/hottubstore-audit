@@ -1,0 +1,18 @@
+Logo Placement Instructions:
+
+Please place your logo files in this folder:
+
+1. ohsgloballogo.png - OHS Global agency logo
+2. hts-logo.png - Hot Tub Store client logo
+
+Recommended specifications:
+- Format: PNG (with transparent background preferred)
+- Maximum size: 120px width x 80px height
+- Resolution: 72-300 DPI
+- File size: Under 100KB for web optimization
+
+The logos will appear in the header:
+- OHS Global logo on the left
+- Hot Tub Store logo on the right
+- Both logos will have white background with rounded corners
+- Responsive design will stack them vertically on mobile devices

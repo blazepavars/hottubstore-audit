@@ -1,0 +1,47 @@
+.footer {
+  background: var(--base-dark);
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: auto;
+  font-size: 0.9rem;
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Top border glow */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--thermal-cool-muted), transparent);
+  opacity: 0.3;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer p {
+  margin: 0;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.footer strong {
+  color: var(--thermal-cool);
+  font-weight: 500;
+}
+
+.footer a {
+  color: var(--thermal-cool);
+}
+
+.footer a:hover {
+  color: var(--text-primary);
+}

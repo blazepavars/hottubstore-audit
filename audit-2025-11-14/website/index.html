@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotTubStore.ca Site Audit Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #fafbfc;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: white;
+            padding: 2rem 0;
+        }
+
+        .header-logos {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            text-align: center;
+            flex: 1;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            color: #bdc3c7;
+        }
+
+        .logo {
+            max-height: 70px;
+            max-width: 110px;
+            object-fit: contain;
+            background: white;
+            padding: 8px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            border-bottom: 1px solid #e1e8ed;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .nav-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: #5a6c7d;
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #34495e;
+            border-bottom-color: #3498db;
+            background: rgba(52, 152, 219, 0.03);
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .section-description {
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e1e8ed;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h3 i {
+            color: #7f8c8d;
+        }
+
+        /* Grid Systems */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        /* Metrics */
+        .metric {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+
+        .metric-value {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #2c3e50;
+        }
+
+        .metric-value.positive {
+            color: #27ae60;
+        }
+
+        .metric-value.negative {
+            color: #e74c3c;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+        }
+
+        /* Tables */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .table th,
+        .table td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .table th {
+            background: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 4px solid;
+        }
+
+        .alert.warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .alert.info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        /* File Links */
+        .file-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .file-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border: 1px solid #e1e8ed;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .file-link:hover {
+            background: #3498db;
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+        }
+
+        .file-link i {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+
+        .file-link:hover i {
+            color: white;
+        }
+
+        /* List styles */
+        .findings-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .findings-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f1f2f6;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .findings-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .findings-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: #34495e;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-logos {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+            }
+            
+            .nav-link {
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logos">
+            <img src="assets/images/ohsgloballogo.png" alt="OHS Global" class="logo">
+            <div class="header-content">
+                <h1><i class="fas fa-chart-line"></i> HotTubStore.ca Site Audit</h1>
+                <p class="subtitle">Comprehensive Analysis & Recovery Strategy - November 14, 2025</p>
+            </div>
+            <img src="assets/images/hts-logo.png" alt="Hot Tub Store" class="logo">
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <ul class="nav-list">
+                <li><a href="#overview" class="nav-link active"><i class="fas fa-home"></i> Overview</a></li>
+                <li><a href="#google-ads" class="nav-link"><i class="fas fa-ad"></i> Google Ads</a></li>
+                <li><a href="#seo-analysis" class="nav-link"><i class="fas fa-search"></i> SEO Analysis</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        
+        <!-- Overview Section -->
+        <section id="overview" class="section active">
+            <div class="section-header">
+                <h2><i class="fas fa-home"></i> Executive Overview</h2>
+                <p class="section-description">High-level summary of audit findings and business impact</p>
+            </div>
+            
+            <div class="alert warning">
+                <strong>Critical Finding:</strong> HotTubStore.ca experienced a 54.44% traffic decline in October 2025, dropping from ~24K to 10.9K monthly visits. Two critical technical failures identified with clear recovery path.
+            </div>
+
+            <div class="grid grid-3">
+                <div class="metric">
+                    <span class="metric-value negative">-54.44%</span>
+                    <span class="metric-label">Traffic Decline</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value positive">+67.5%</span>
+                    <span class="metric-label">Google Ads Conversions</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">574</span>
+                    <span class="metric-label">Technical Issues Found</span>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Root Causes Identified</h3>
+                    <ul class="findings-list">
+                        <li><strong>All internal links have nofollow attributes</strong> - Breaks PageRank flow (Primary cause)</li>
+                        <li><strong>Mobile performance crisis</strong> - 15.8s loading time affecting 64.9% of users</li>
+                        <li><strong>99 broken internal links</strong> - Damages crawl efficiency</li>
+                        <li><strong>51 4xx errors</strong> - Creates user dead ends</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-check-circle"></i> What's Working Well</h3>
+                    <ul class="findings-list">
+                        <li><strong>Google Ads performance</strong> - Exceptional conversion rates prove site functionality</li>
+                        <li><strong>Strong keyword rankings</strong> - #1 positions for primary terms maintained</li>
+                        <li><strong>Brand recognition</strong> - 91.12% Canadian traffic dominance</li>
+                        <li><strong>Conversion infrastructure</strong> - Site converts when traffic arrives</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-lightbulb"></i> Strategic Insight</h3>
+                <p>The dramatic contrast between <strong>failing organic traffic</strong> (-54.44%) and <strong>thriving paid traffic</strong> (+67.5% conversions) proves this is not a market or business model problem—it's a technical crisis with a clear recovery path.</p>
+                
+                <div class="grid grid-3" style="margin-top: 1rem;">
+                    <div class="metric">
+                        <span class="metric-value negative">-CA$25-50K</span>
+                        <span class="metric-label">Monthly Revenue Loss</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value positive">CA$300-600K</span>
+                        <span class="metric-label">Annual Recovery Potential</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value positive">750-1500%</span>
+                        <span class="metric-label">Expected ROI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-clock"></i> Recovery Timeline</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Timeline</th>
+                            <th>Key Actions</th>
+                            <th>Expected Recovery</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Emergency Fixes</strong></td>
+                            <td>Week 1</td>
+                            <td>Remove nofollow links, fix mobile performance</td>
+                            <td>40-60%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Technical Optimization</strong></td>
+                            <td>Week 2-3</td>
+                            <td>Complete performance overhaul, SEO cleanup</td>
+                            <td>60-80%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Growth Acceleration</strong></td>
+                            <td>Month 2-3</td>
+                            <td>Scale Google Ads, content expansion</td>
+                            <td>80-120%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Google Ads Section -->
+        <section id="google-ads" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-ad"></i> Google Ads Performance Analysis</h2>
+                <p class="section-description">Outstanding performance (Aug-Oct 2025) proving conversion infrastructure works</p>
+            </div>
+
+            <div class="alert success">
+                <strong>Exceptional Results:</strong> Google Ads campaigns delivered outstanding improvements across all KPIs during Q3 2025, showing significant efficiency gains despite overall website traffic decline.
+            </div>
+
+            <div class="grid grid-3">
+                <div class="metric">
+                    <span class="metric-value positive">+67.5%</span>
+                    <span class="metric-label">Conversions Growth</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value positive">12.1%</span>
+                    <span class="metric-label">Conversion Rate</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value positive">CA$9.03</span>
+                    <span class="metric-label">Cost/Conversion</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-chart-bar"></i> Overall Performance Metrics</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Aug-Oct 2025</th>
+                            <th>vs Previous Period</th>
+                            <th>Change</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Impressions</strong></td>
+                            <td>190.6K</td>
+                            <td>+1.3%</td>
+                            <td>+2.4K</td>
+                            <td style="color: #27ae60;">✅ Stable</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Clicks</strong></td>
+                            <td>9.15K</td>
+                            <td>-7.3%</td>
+                            <td>-720</td>
+                            <td style="color: #f39c12;">⚠️ Slight Decline</td>
+                        </tr>
+                        <tr style="background: #d4edda;">
+                            <td><strong>Conversions</strong></td>
+                            <td><strong>1,470</strong></td>
+                            <td><strong>+67.5%</strong></td>
+                            <td><strong>+594</strong></td>
+                            <td style="color: #27ae60;"><strong>🚀 Excellent</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>CTR</strong></td>
+                            <td>4.8%</td>
+                            <td>+6.1%</td>
+                            <td>+0.27%</td>
+                            <td style="color: #27ae60;">✅ Improved</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total Cost</strong></td>
+                            <td>CA$13.29K</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>💰 Budget</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CPC</strong></td>
+                            <td>CA$1.45</td>
+                            <td>-9.4%</td>
+                            <td>-CA$0.15</td>
+                            <td style="color: #27ae60;">✅ More Efficient</td>
+                        </tr>
+                        <tr style="background: #d4edda;">
+                            <td><strong>Cost/Conversion</strong></td>
+                            <td><strong>CA$9.03</strong></td>
+                            <td><strong>-40.9%</strong></td>
+                            <td><strong>-CA$6.24</strong></td>
+                            <td style="color: #27ae60;"><strong>🚀 Excellent</strong></td>
+                        </tr>
+                        <tr style="background: #d4edda;">
+                            <td><strong>Conversion Rate</strong></td>
+                            <td><strong>12.1%</strong></td>
+                            <td><strong>+47.1%</strong></td>
+                            <td><strong>+3.9%</strong></td>
+                            <td style="color: #27ae60;"><strong>🚀 Outstanding</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-bullseye"></i> Key Success Highlights</h3>
+                <ul class="findings-list">
+                    <li><strong>67.5% increase in conversions</strong> - Outstanding growth in valuable customer actions</li>
+                    <li><strong>40.9% decrease in cost per conversion</strong> - Dramatic efficiency improvement</li>
+                    <li><strong>47.1% improvement in conversion rate</strong> - Much higher quality traffic</li>
+                    <li><strong>9.4% decrease in CPC</strong> - Getting more value per click</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-chart-pie"></i> Campaign Performance Breakdown</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Campaign</th>
+                            <th>Clicks</th>
+                            <th>Share</th>
+                            <th>Conversions</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #d4edda;">
+                            <td><strong>ON | PMAX | Secondary Product Groups</strong></td>
+                            <td>3.54K</td>
+                            <td>38.7%</td>
+                            <td>708</td>
+                            <td style="color: #27ae60;"><strong>🚀 Top Performer</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ON | PMAX | Primary Product Groups</strong></td>
+                            <td>3.04K</td>
+                            <td>33.2%</td>
+                            <td>-</td>
+                            <td style="color: #27ae60;">✅ Strong</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ON | Search | Top Products</strong></td>
+                            <td>2.57K</td>
+                            <td>28.1%</td>
+                            <td>-</td>
+                            <td style="color: #27ae60;">✅ Solid</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td><strong>Total</strong></td>
+                            <td><strong>9.15K</strong></td>
+                            <td><strong>100%</strong></td>
+                            <td><strong>1,470</strong></td>
+                            <td style="color: #27ae60;"><strong>🚀 Excellent</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert info">
+                <strong>Strategic Insight:</strong> Google Ads campaigns prove the site's conversion infrastructure works exceptionally well when traffic arrives. This validates that the business model and website functionality are sound—the issue is purely technical SEO blocking organic traffic.
+            </div>
+
+            <div class="file-links">
+                <a href="../09-raw-data/pdf-reports/Google_Ads_Report-August_1__2025_-_October_31__2025-14th_Nov_2025 (1).pdf" class="file-link" target="_blank">
+                    <i class="fas fa-file-pdf"></i> Download Official Google Ads Report (PDF)
+                </a>
+                <a href="../02-analytics-data/Google_Ads_Performance_Report_Aug_Oct_2025.md" class="file-link">
+                    <i class="fas fa-file-text"></i> View Detailed Analysis (MD)
+                </a>
+            </div>
+        </section>
+
+        <!-- SEO Analysis Section -->
+        <section id="seo-analysis" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-search"></i> SEO Analysis & Performance</h2>
+                <p class="section-description">Comprehensive SEO performance analysis and keyword research (October 2025)</p>
+            </div>
+
+            <div class="alert warning">
+                <strong>Critical Issue:</strong> Massive 54.44% traffic decline identified with specific technical causes requiring immediate attention.
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3><i class="fas fa-chart-line-down"></i> Traffic Analytics Summary</h3>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>October 2025</th>
+                                <th>Change</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: #fff3cd;">
+                                <td><strong>Total Visits</strong></td>
+                                <td>10.9K</td>
+                                <td style="color: #e74c3c;"><strong>-54.44%</strong></td>
+                                <td style="color: #e74c3c;">Critical</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Unique Visitors</strong></td>
+                                <td>6.5K</td>
+                                <td style="color: #e74c3c;">-28.98%</td>
+                                <td style="color: #e74c3c;">Critical</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pages/Visit</strong></td>
+                                <td>2.93</td>
+                                <td style="color: #e74c3c;">-18.62%</td>
+                                <td style="color: #f39c12;">Warning</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bounce Rate</strong></td>
+                                <td>54.56%</td>
+                                <td style="color: #e74c3c;">+6.63%</td>
+                                <td style="color: #f39c12;">Warning</td>
+                            </tr>
+                            <tr style="background: #d4edda;">
+                                <td><strong>Avg. Duration</strong></td>
+                                <td>03:17</td>
+                                <td style="color: #27ae60;">+7.07%</td>
+                                <td style="color: #27ae60;">Good</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-chart-pie"></i> Traffic Sources Distribution</h3>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Channel</th>
+                                <th>Visits</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Direct</strong></td>
+                                <td>5,120</td>
+                                <td>47%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email</strong></td>
+                                <td>3,753</td>
+                                <td>34%</td>
+                            </tr>
+                            <tr style="background: #fff3cd;">
+                                <td><strong>Organic Search</strong></td>
+                                <td>1,786</td>
+                                <td style="color: #e74c3c;"><strong>16%</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Paid Search</strong></td>
+                                <td>135</td>
+                                <td>1%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Referral</strong></td>
+                                <td>127</td>
+                                <td>1%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 0.5rem; color: #e74c3c; font-size: 0.9rem;"><strong>Critical:</strong> Organic search should be 40-60% but is only 16%</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-search"></i> Organic Search Performance</h3>
+                <div class="grid grid-3">
+                    <div class="metric">
+                        <span class="metric-value">3.2K</span>
+                        <span class="metric-label">Organic Traffic (0% change)</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">1,113</span>
+                        <span class="metric-label">Ranked Keywords (-1%)</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">$4.4K</span>
+                        <span class="metric-label">Traffic Cost Value</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-crown"></i> Top Keyword Rankings</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Keyword</th>
+                            <th>Position</th>
+                            <th>Volume</th>
+                            <th>Traffic %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #d4edda;">
+                            <td>1</td>
+                            <td><strong>hot tub store</strong></td>
+                            <td style="color: #27ae60;"><strong>#1</strong></td>
+                            <td>1,900</td>
+                            <td>14.59%</td>
+                        </tr>
+                        <tr style="background: #d4edda;">
+                            <td>2</td>
+                            <td><strong>hot tub accessories</strong></td>
+                            <td style="color: #27ae60;"><strong>#1</strong></td>
+                            <td>720</td>
+                            <td>5.51%</td>
+                        </tr>
+                        <tr style="background: #d4edda;">
+                            <td>3</td>
+                            <td><strong>jacuzzi chemicals</strong></td>
+                            <td style="color: #27ae60;"><strong>#1</strong></td>
+                            <td>590</td>
+                            <td>4.52%</td>
+                        </tr>
+                        <tr style="background: #d4edda;">
+                            <td>4</td>
+                            <td><strong>hot tub parts jacuzzi</strong></td>
+                            <td style="color: #27ae60;"><strong>#1</strong></td>
+                            <td>590</td>
+                            <td>4.52%</td>
+                        </tr>
+                        <tr style="background: #d4edda;">
+                            <td>5</td>
+                            <td><strong>jacuzzi parts canada</strong></td>
+                            <td style="color: #27ae60;"><strong>#1</strong></td>
+                            <td>480</td>
+                            <td>3.68%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 0.5rem;"><strong>Insight:</strong> Excellent #1 rankings maintained despite traffic decline, proving technical issues are blocking organic discovery.</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3><i class="fas fa-trophy"></i> Traffic Quality Analysis</h3>
+                    <ul class="findings-list">
+                        <li><strong>Branded vs Non-Branded:</strong> 6.26% branded, 93.74% non-branded traffic</li>
+                        <li><strong>Geographic Focus:</strong> 91.12% Canadian traffic (target market dominance)</li>
+                        <li><strong>Device Distribution:</strong> 64.9% mobile, 35.1% desktop</li>
+                        <li><strong>Market Position:</strong> Strong competitive position with #1 rankings</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-users"></i> Top 5 Competitors</h3>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Competitor</th>
+                                <th>Common Keywords</th>
+                                <th>Competition Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>canadahottubparts.ca</strong></td>
+                                <td>167</td>
+                                <td style="color: #e74c3c;">33%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>poolandhottubdepot.com</strong></td>
+                                <td>153</td>
+                                <td style="color: #f39c12;">22%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>spadepot.com</strong></td>
+                                <td>111</td>
+                                <td style="color: #f39c12;">23%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>masterspaparts.ca</strong></td>
+                                <td>74</td>
+                                <td style="color: #27ae60;">20%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>hottubessentials.ca</strong></td>
+                                <td>54</td>
+                                <td style="color: #27ae60;">20%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-link"></i> Backlink Profile</h3>
+                <div class="grid grid-3">
+                    <div class="metric">
+                        <span class="metric-value">897</span>
+                        <span class="metric-label">Total Backlinks</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">122</span>
+                        <span class="metric-label">Referring Domains</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">87.5%</span>
+                        <span class="metric-label">Text Links</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="file-links">
+                <a href="../09-raw-data/pdf-reports/Monthly_SEO-hottubstore_ca-14th_Nov_2025 (1).pdf" class="file-link" target="_blank">
+                    <i class="fas fa-file-pdf"></i> Download Monthly SEO Report (PDF)
+                </a>
+                <a href="../02-analytics-data/Monthly_SEO_Report_November_2025.md" class="file-link">
+                    <i class="fas fa-file-text"></i> View Detailed SEO Analysis (MD)
+                </a>
+                <a href="../09-raw-data/original-files/Copy of hottubstore_sem_keywords.xlsx" class="file-link">
+                    <i class="fas fa-file-excel"></i> Download Keyword Research (474 keywords)
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="main">
+            <p>&copy; 2025 HotTubStore.ca Site Audit | Generated November 14, 2025 | Contact: WWW.OHS.GLOBAL</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked link
+                link.classList.add('active');
+                
+                // Show corresponding section
+                const target = link.getAttribute('href').substring(1);
+                document.getElementById(target).classList.add('active');
+                
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
